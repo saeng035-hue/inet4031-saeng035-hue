@@ -1,0 +1,10 @@
+STAFFING ESTIMATE
+-----------------
+Peak weekday hour (UTC): 10:00
+Average peak-hour arrivals: 8.45
+Assumed handling time: 30 minutes
+Assumed utilization: 75%
+Current agents: 6
+Estimated concurrent agents needed: 6
+Agents needed with 20% growth: 7
+Note: This estimates concurrent peak-hour coverage, not total employee headcount.

@@ -1,0 +1,8 @@
+STATISTICAL TREND ANALYSIS
+--------------------------
+Complete weeks analyzed: 18
+Slope: 10.97 tickets per week
+P-value: 5.49239e-11
+R-squared: 0.9363
+Interpretation: The synthetic dataset shows a statistically significant increasing weekly ticket trend.
+Note: The trend was intentionally simulated and is not evidence of real company growth.
