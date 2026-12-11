@@ -159,3 +159,39 @@ scenario.
 
 Final environment verification, fresh VM rebuild testing,
 and documentation review remain pending for Week 13.
+
+## Week 13 – Fresh VM Rebuild Verification
+
+Date: December 11, 2026
+Environment: INET4031-Rebuild
+Operating System: Ubuntu 26.04.1 LTS
+
+| Test Case | Actual Result | Status |
+|---|---|---|
+| Fresh VM installation | Ubuntu installed successfully | PASS |
+| Repository retrieval | week11-kickoff branch cloned | PASS |
+| Python dependencies | Successfully installed | PASS |
+| Data science pipeline | All 10 output files generated | PASS |
+| Output comparison | No tracked output differences detected | PASS |
+| Staffing analysis | Results match original analysis | PASS |
+| Docker image build | Application image built successfully | PASS |
+| Kubernetes node | Node Ready | PASS |
+| Persistent storage | Database PVC Bound | PASS |
+| Database exporter | 1/1 Running | PASS |
+| PostgreSQL readiness | 0/1 Ready after retry | FAIL |
+| Web application | Deployment incomplete | BLOCKED |
+| Prometheus verification | Not completed | NOT TESTED |
+| Full infrastructure rebuild | Partially successful | PARTIAL |
+
+### Final Rebuild Assessment
+
+The data science pipeline was successfully reproduced
+on a fresh Ubuntu VM using the GitHub repository.
+
+The infrastructure rebuild was partially successful.
+PostgreSQL failed its readiness check, preventing the
+complete application deployment.
+
+The identified issues and troubleshooting steps are
+documented in REBUILD-GAPS.md. The original VM was
+preserved.
