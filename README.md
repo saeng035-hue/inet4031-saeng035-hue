@@ -111,11 +111,13 @@ instructions, refer to the capstone runbook.
 |---|---|
 | [Final Business Report](capstone/data-science/report.md) | Analysis findings and staffing recommendations |
 | [Data Documentation](capstone/data-science/DATA.md) | Dataset source, methodology, and limitations |
-| [Runbook](capstone/RUNBOOK.md) | Installation, operation, and troubleshooting |
-| [Architecture](capstone/ARCHITECTURE.md) | Infrastructure and data science architecture |
+| [Runbook](capstone/data-science/RUNBOOK.md) | Installation, operation, and troubleshooting |
+| [Architecture](capstone/data-science/ARCHITECTURE.md) | Infrastructure and data science architecture |
 | [Control Matrix](capstone/docs/control-matrix.md) | Security and operational controls |
 | [Risk Register](capstone/docs/risk-register.md) | Risk assessment and mitigation |
-| [QA Report](capstone/docs/qa-report-final.md) | Testing and verification results |
+| [QA Report](docs/qa-report-final.md) | Testing and verification results |
+| [Rebuild Gaps](capstone/data-science/REBUILD-GAPS.md) | Fresh VM rebuild results and troubleshooting |
+| [Final Retrospective](docs/final-sprint-retrospective.md) | Individual project reflection |
 | [Evidence Script](capstone/scripts/collect_evidence.sh) | Repeatable evidence collection |
 | [Analysis Outputs](capstone/data-science/output/) | Generated datasets, tables, and charts |
 
@@ -152,7 +154,7 @@ state files must not be committed to GitHub.
   in progress.
 - Week 14: Final presentation and recorded rebuild pending.
 
-Fresh VM rebuild verification remains pending.
+Fresh VM verification confirmed successful data science pipeline reproduction, PostgreSQL readiness, web application health, Prometheus monitoring, and manual database backup. Automatic backups were successfully verified. Final documentation review is in progress.
 
 ## Conclusion
 

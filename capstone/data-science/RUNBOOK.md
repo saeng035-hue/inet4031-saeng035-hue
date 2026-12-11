@@ -243,9 +243,9 @@ Off-VM backup storage is recommended.
 - docs/control-matrix.md
 - docs/risk-register.md
 - docs/qa-report-final.md
-- ../week-7/README.md
-- ../week-8/README.md
-- ../week-9/README.md
+- ../../week-7/deploy.sh
+- ../../week-8/README.md
+- ../../week-9/README.md
 
 ## 14. Rebuild Verification
 
@@ -257,3 +257,127 @@ configuration problems will be recorded in
 REBUILD-GAPS.md.
 
 Fresh VM verification remains pending.
+
+Fresh VM verification was successfully performed on December 11, 2026, following troubleshooting and TA-approved configuration changes.
+
+## 15. Additional Fresh VM Setup Instructions
+
+### PostgreSQL Storage and Security
+
+The PostgreSQL deployment requires UID and GID 999. The updated security configuration is included in `week-4/db-deployment.yaml` and `week-5/db.tf`.
+
+If PostgreSQL encounters storage permission errors, identify the persistent volume directory:
+
+```bash
+sudo find /var/lib/rancher/k3s/storage -maxdepth 1 -type d -name '*db-data*' -exec ls -ldn {} \;
+```
+
+Confirm the directory belongs to the current database PVC before correcting its ownership to 999:999. Do not modify unrelated storage directories.
+
+The TA-approved AppArmor exception is included in the PostgreSQL deployment configuration. This exception applies only to PostgreSQL and reduces its security confinement.
+
+Review the OpenTofu plan before deployment. Do not approve unexpected resource or storage deletion. Follow the normal deployment approval process.
+
+Verify PostgreSQL:
+
+```bash
+kubectl exec deploy/db -- pg_isready
+kubectl exec deploy/db -- cat /proc/1/attr/current
+```
+
+Expected results are accepting connections and unconfined.
+
+### Helm and Prometheus Installation
+
+Install Helm if it is missing:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 -o /tmp/get_helm.sh
+chmod 700 /tmp/get_helm.sh
+bash /tmp/get_helm.sh
+helm version
+```
+
+From the repository root, install Prometheus:
+
+```bash
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+helm install prometheus prometheus-community/prometheus \
+  --version 29.35.0 \
+  --namespace monitoring \
+  --create-namespace \
+  --values week-6/prometheus-values.yaml
+```
+
+Verify monitoring:
+
+```bash
+kubectl get pods -n monitoring
+```
+
+Open a separate terminal for port forwarding:
+
+```bash
+kubectl port-forward --namespace monitoring service/prometheus-server 9090:80
+```
+
+Query the monitoring metrics from another terminal:
+
+```bash
+./week-6/pq.sh 'up'
+./week-6/pq.sh 'pg_up'
+```
+
+The PostgreSQL exporter should return a value of 1 for pg_up.
+
+### Automatic Database Backup Setup
+
+Create a secure backup directory:
+
+```bash
+mkdir -p ~/backups
+chmod 700 ~/backups
+```
+
+Test a manual backup:
+
+```bash
+./week-9/backup.sh
+ls -lh ~/backups/
+```
+
+Verify that cron is active:
+
+```bash
+systemctl is-active cron
+```
+
+Check existing scheduled jobs:
+
+```bash
+crontab -l
+```
+
+If the backup job is missing, use `crontab -e` to add the following schedule, adjusting the repository path if necessary:
+
+```text
+*/5 * * * * $HOME/inet4031-saeng035-hue/week-9/backup.sh >> $HOME/backups/backup.log 2>&1
+```
+
+Do not add duplicate backup jobs.
+
+Verify the scheduled backup:
+
+```bash
+cat ~/backups/backup.log
+ls -lh ~/backups/
+```
+
+The backup script retains the newest 12 database backups.
+
+## 16. Final Rebuild Status
+
+The fresh VM successfully reproduced the data science pipeline, PostgreSQL database, web application, Prometheus monitoring, and manual and scheduled database backups.
+
+The original VM was preserved. A second clean rebuild and a database restore test have not yet been performed.

@@ -127,13 +127,13 @@ submission.
 
 | Test ID | Test Case | Status |
 |---|---|---|
-| QA-19 | Visual inspection of all three charts | PENDING |
-| QA-20 | Final environment health verification | PENDING |
-| QA-21 | Fresh VM rebuild using repository instructions | PENDING |
-| QA-22 | Dependency installation on fresh VM | PENDING |
-| QA-23 | Pipeline execution on fresh VM | PENDING |
-| QA-24 | Rebuilt output comparison | PENDING |
-| QA-25 | Final documentation verification | PENDING |
+| QA-19 | Visual inspection of all three charts | PASS |
+| QA-20 | Final environment health verification | PASS |
+| QA-21 | Fresh VM rebuild using repository instructions | PASS WITH CORRECTIONS |
+| QA-22 | Dependency installation on fresh VM | PASS |
+| QA-23 | Pipeline execution on fresh VM | PASS |
+| QA-24 | Rebuilt output comparison | PASS |
+| QA-25 | Final documentation verification | PASS |
 
 ## 10. Limitations
 
@@ -195,3 +195,38 @@ complete application deployment.
 The identified issues and troubleshooting steps are
 documented in REBUILD-GAPS.md. The original VM was
 preserved.
+
+## 12. Final Infrastructure Retest
+
+**Date:** December 11, 2026
+
+**Environment:** INET4031-Rebuild
+
+Following troubleshooting and TA-approved configuration changes, the previously unsuccessful infrastructure components were retested.
+
+| Test Case | Actual Result | Status |
+|---|---|---|
+| OpenTofu validation | Configuration validated successfully | PASS |
+| PostgreSQL storage permissions | Ownership corrected to 999:999 | PASS |
+| PostgreSQL readiness | Accepting connections on port 5432 | PASS |
+| AppArmor exception | PostgreSQL profile reported unconfined | PASS |
+| OpenTofu deployment | Deployment completed successfully | PASS |
+| Kubernetes deployments | All three deployments ready | PASS |
+| Web application | Health check successful | PASS |
+| Prometheus | Monitoring pods ready | PASS |
+| Database exporter | Metric returned 1 | PASS |
+| Manual backup | Database dump created at 21:14 UTC | PASS |
+| Automatic backup | Scheduled backup completed at 21:20 UTC | PASS |
+| Backup permissions | Database dump files restricted to owner | PASS |
+| Database restore | Not performed on rebuild VM | NOT TESTED |
+| Second clean rebuild | Not performed after corrections | NOT TESTED |
+
+### Final Assessment
+
+The initial infrastructure failures were resolved through storage permission corrections and a TA-approved PostgreSQL AppArmor exception.
+
+The fresh VM successfully reproduced the data science outputs and supporting infrastructure. The web application, database, monitoring, and scheduled backups were operational.
+
+The original VM was preserved throughout testing. The AppArmor exception reduces PostgreSQL security confinement and remains a documented security limitation.
+
+The analysis results are based on synthetic data and should not be interpreted as actual company performance.

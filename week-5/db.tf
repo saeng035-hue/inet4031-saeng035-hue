@@ -36,9 +36,18 @@ resource "kubernetes_deployment_v1" "db" {
     template {
       metadata {
         labels = { app = "db" }
-      }
 
+        annotations = {
+          "container.apparmor.security.beta.kubernetes.io/db" = "unconfined"
+        }
+      }
       spec {
+        security_context {
+          run_as_user  = 999
+          run_as_group = 999
+          fs_group     = 999
+        }
+
         container {
           name  = "db"
           image = "postgres:16"

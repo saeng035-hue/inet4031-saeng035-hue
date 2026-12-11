@@ -125,7 +125,12 @@ data science results.
 - The analysis uses synthetic rather than real data.
 - Prometheus does not provide the ticket arrival
   and handling data required for staffing analysis.
-- Fresh VM rebuild verification remains pending.
+- Fresh VM testing successfully reproduced all data science outputs.
+- The supporting infrastructure was successfully deployed on the fresh Ubuntu VM.
+- PostgreSQL storage ownership was corrected to UID and GID 999.
+- The TA-approved PostgreSQL AppArmor exception resolved the database startup restriction.
+- PostgreSQL readiness, web application health, Prometheus monitoring, and manual database backup were successfully verified.
+- The AppArmor exception applies only to PostgreSQL and reduces its security confinement. This limitation must be reviewed before production use.
 
 ## 8. Conclusion
 
